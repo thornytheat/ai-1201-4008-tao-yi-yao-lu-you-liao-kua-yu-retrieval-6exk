@@ -31,3 +31,26 @@ Compose 使用固定时钟的演示档案，端口只绑定本机。演示请求
 `cli seed` 写入初始示例，`cli publish FILE` 发布增量，`cli versions` 查看切换历史。
 `cli substitute FILE` 执行在线决策，`cli inspect FILE` 查看分模块证据，`cli rollback FILE` 恢复历史快照。
 `FILE` 支持 `-` 作为标准输入。CLI 命令通过 `PYTHONPATH=src python3 -m glazebench.cli` 调用。
+
+## 跨语改译审核
+
+改译单批次经 `POST /translation-reviews`（运营凭证）或
+`PYTHONPATH=src python3 -m glazebench.cli review-translations FILE` 提交。每张改译单
+附已约试片的原检索词与试片标识，系统用真实查询链路逐单裁定：
+
+- 约片仍可领时，新译名上线后用原词搜出的**首个可领建议必须仍是那片**；撞名（首推
+  变成另一片）的单子返回 `booked-route-collision` 并拦截。
+- 晚到停用记录已生效、新译名只召回停用试片时返回 `recalls-only-deactivated`，不得上线。
+- 其余单子放行；整批只把放行译名合并成一个 `translation-review` 新版本，拒绝单不写入
+  档案，避免整批退回耽误没有撞名的窑区。
+- 同一单号同载荷重试命中幂等登记，返回原裁定与原游标，不新增生效版本；同号不同内容
+  返回 409。
+
+自带四单场景（漏搜补词、撞名改译、西区补词、晚到停用）与固定时钟：
+
+```sh
+PYTHONPATH=src .venv/bin/python -m glazebench.cli review-demo
+```
+
+场景数据位于 `sample_data/translation_reviews.json`，契约见 [请求与发布契约](docs/SPEC.md)
+的“跨语改译审核”一节，规则与测试对照见 [规则和退化场景](docs/DEPTH.md)（TRAP-61~64）。

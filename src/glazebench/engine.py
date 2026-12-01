@@ -42,6 +42,11 @@ class FiringDesk:
                                     request.get('generation'))
         return {'cursor':frame.recipe_revision.cursor,'digest':frame.recipe_revision.digest,'generation':frame.recipe_revision.generation}
 
+    def review_translations(self, envelope, actor=None):
+        # 跨语改译批次审核：逐单守卫裁定、部分放行、单号幂等。
+        from .translation_review.service import review_batch
+        return review_batch(self, envelope, actor)
+
     def _read(self, raw, actor):
         envelope = object_value(raw, 'request')
         now = self.clock()

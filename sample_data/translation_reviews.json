@@ -1,0 +1,291 @@
+{
+  "actor": "kiln-desk",
+  "roles": ["workshop"],
+  "clock": 12000,
+  "effective": 9600,
+  "initial": {
+    "records": [
+      {
+        "id": "gz-east-celadon",
+        "label": "Celadon satin glaze",
+        "group": "green",
+        "text": "Celadon satin glaze",
+        "tags": ["celadon", "satin"],
+        "roles": [],
+        "begin": 9000,
+        "until": 30000,
+        "updated": 9900,
+        "meta": {
+          "profiles": ["oxidation"],
+          "range": [1180, 1240],
+          "tile_ref": "T-EAST-CS",
+          "lot": "LE-CS-01",
+          "clay_bodies": ["smooth-stoneware"],
+          "finish": "satin",
+          "trial_at": 10800,
+          "quality": 0.9,
+          "checks": 12,
+          "zone": "east-kiln",
+          "distance": 5
+        }
+      },
+      {
+        "id": "gz-east-gloss",
+        "label": "Celadon gloss glaze",
+        "group": "green",
+        "text": "Celadon gloss glaze",
+        "tags": ["celadon", "gloss"],
+        "roles": [],
+        "begin": 9000,
+        "until": 30000,
+        "updated": 9900,
+        "meta": {
+          "profiles": ["oxidation"],
+          "range": [1000, 1080],
+          "tile_ref": "T-EAST-CG",
+          "lot": "LE-CG-02",
+          "clay_bodies": ["smooth-stoneware"],
+          "finish": "gloss",
+          "trial_at": 10600,
+          "quality": 0.95,
+          "checks": 20,
+          "zone": "east-kiln",
+          "distance": 6
+        }
+      },
+      {
+        "id": "gz-north-sky",
+        "label": "Sky celadon satin glaze",
+        "group": "blue",
+        "text": "Sky celadon satin glaze",
+        "tags": ["sky", "celadon", "satin"],
+        "roles": [],
+        "begin": 9000,
+        "until": 30000,
+        "updated": 9900,
+        "meta": {
+          "profiles": ["oxidation"],
+          "range": [1200, 1230],
+          "tile_ref": "T-NORTH-SKY",
+          "lot": "LN-SS-01",
+          "clay_bodies": ["smooth-stoneware"],
+          "finish": "satin",
+          "trial_at": 10900,
+          "quality": 0.95,
+          "checks": 24,
+          "zone": "north-kiln",
+          "distance": 2
+        }
+      },
+      {
+        "id": "gz-north-blue",
+        "label": "Sky blue satin glaze",
+        "group": "blue",
+        "text": "Sky blue satin glaze",
+        "tags": ["sky", "blue", "satin"],
+        "roles": [],
+        "begin": 9000,
+        "until": 30000,
+        "updated": 9900,
+        "meta": {
+          "profiles": ["oxidation"],
+          "range": [1200, 1230],
+          "tile_ref": "T-NORTH-BLUE",
+          "lot": "LN-SB-02",
+          "clay_bodies": ["smooth-stoneware"],
+          "finish": "satin",
+          "trial_at": 10950,
+          "quality": 0.9,
+          "checks": 18,
+          "zone": "north-kiln",
+          "distance": 4
+        }
+      },
+      {
+        "id": "gz-west-iron",
+        "label": "Iron red satin glaze",
+        "group": "red",
+        "text": "Iron red satin glaze",
+        "tags": ["iron", "red", "satin"],
+        "roles": [],
+        "begin": 9000,
+        "until": 30000,
+        "updated": 9900,
+        "meta": {
+          "profiles": ["oxidation"],
+          "range": [1220, 1280],
+          "tile_ref": "T-WEST-IR",
+          "lot": "LW-IR-01",
+          "clay_bodies": ["smooth-stoneware"],
+          "finish": "satin",
+          "trial_at": 11000,
+          "quality": 0.88,
+          "checks": 9,
+          "zone": "west-kiln",
+          "distance": 8
+        }
+      },
+      {
+        "id": "gz-south-moon",
+        "label": "Moon white glaze",
+        "group": "white",
+        "text": "Moon white glaze",
+        "tags": ["moon", "white"],
+        "roles": [],
+        "begin": 9000,
+        "until": 30000,
+        "updated": 9900,
+        "meta": {
+          "profiles": ["reduction"],
+          "range": [1280, 1320],
+          "tile_ref": "T-DEAD-MOON",
+          "lot": "LS-MW-01",
+          "clay_bodies": ["porcelain"],
+          "finish": "gloss",
+          "trial_at": 11000,
+          "quality": 0.8,
+          "checks": 5,
+          "zone": "south-kiln",
+          "distance": 30
+        }
+      }
+    ],
+    "rules": [
+      {
+        "from": "雨过天青",
+        "to": "sky celadon satin",
+        "begin": 9000,
+        "until": 30000,
+        "priority": 5
+      }
+    ],
+    "signals": [],
+    "campaigns": [],
+    "exposures": [],
+    "config": {}
+  },
+  "late_deactivation": {
+    "effective": 11800,
+    "expected_cursor": 1,
+    "patch": {
+      "changes": [
+        {
+          "id": "gz-south-moon",
+          "at": 11700,
+          "action": "withdraw",
+          "reason": "late-arriving stop record"
+        }
+      ]
+    }
+  },
+  "review": {
+    "batch_id": "tr-batch-2611-01",
+    "effective": 12000,
+    "expected_cursor": 2,
+    "orders": [
+      {
+        "id": "rev-east-ja-celadon",
+        "rule": {
+          "from": "青磁釉",
+          "to": "celadon satin",
+          "begin": 9000,
+          "until": 30000,
+          "priority": 5,
+          "zone": "east-kiln"
+        },
+        "original_query": {
+          "text": "青磁釉",
+          "limit": 5,
+          "context": {
+            "fit": "oxidation",
+            "range": [1180, 1240],
+            "clay": "smooth-stoneware",
+            "finish": "satin",
+            "zone": "east-kiln"
+          }
+        },
+        "booked": {"record_id": "gz-east-celadon", "tile_ref": "T-EAST-CS"},
+        "roles": ["workshop"]
+      },
+      {
+        "id": "rev-north-sky-revision",
+        "rule": {
+          "from": "雨过天青",
+          "to": "sky blue satin",
+          "begin": 9000,
+          "until": 30000,
+          "priority": 10
+        },
+        "original_query": {
+          "text": "雨过天青",
+          "limit": 5,
+          "context": {
+            "fit": "oxidation",
+            "range": [1200, 1230],
+            "clay": "smooth-stoneware",
+            "finish": "satin",
+            "zone": "north-kiln"
+          }
+        },
+        "booked": {"record_id": "gz-north-sky", "tile_ref": "T-NORTH-SKY"},
+        "roles": ["workshop"]
+      },
+      {
+        "id": "rev-west-iron-red",
+        "rule": {
+          "from": "铁红釉",
+          "to": "iron red satin",
+          "begin": 9000,
+          "until": 30000,
+          "priority": 5,
+          "zone": "west-kiln"
+        },
+        "original_query": {
+          "text": "铁红釉",
+          "limit": 5,
+          "context": {
+            "fit": "oxidation",
+            "range": [1220, 1280],
+            "clay": "smooth-stoneware",
+            "finish": "satin",
+            "zone": "west-kiln"
+          }
+        },
+        "booked": {"record_id": "gz-west-iron", "tile_ref": "T-WEST-IR"},
+        "roles": ["workshop"]
+      },
+      {
+        "id": "rev-south-moon-recall",
+        "rule": {
+          "from": "月白釉",
+          "to": "moon white glaze",
+          "begin": 9000,
+          "until": 30000,
+          "priority": 5,
+          "zone": "south-kiln"
+        },
+        "original_query": {
+          "text": "月白釉",
+          "limit": 5,
+          "context": {
+            "fit": "reduction",
+            "range": [1280, 1320],
+            "clay": "porcelain",
+            "finish": "gloss",
+            "zone": "south-kiln"
+          }
+        },
+        "booked": {"record_id": "gz-south-moon", "tile_ref": "T-DEAD-MOON"},
+        "roles": ["workshop"]
+      }
+    ]
+  },
+  "expected": {
+    "review_cursor": 3,
+    "released_ids": ["rev-east-ja-celadon", "rev-west-iron-red"],
+    "rejected": {
+      "rev-north-sky-revision": "booked-route-collision",
+      "rev-south-moon-recall": "recalls-only-deactivated"
+    }
+  }
+}

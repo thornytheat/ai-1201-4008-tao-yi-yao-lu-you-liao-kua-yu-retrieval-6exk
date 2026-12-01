@@ -10,6 +10,7 @@
 | M4 | firing_match | 过滤不符合执行约束的记录 | `src/glazebench/firing_match/restrictions.py` | `tests/test_firing_match.py` |
 | M5 | glaze_order | 择优与明确降级 | `src/glazebench/glaze_order/ordering.py` | `tests/test_glaze_order.py` |
 | M6 | tile_trial | 产出操作回执并汇总 | `src/glazebench/tile_trial/outcome.py` | `tests/test_tile_trial.py` |
+| M7 | translation_review | 改译单批次裁定、部分放行与单号幂等 | `src/glazebench/translation_review/guard.py` | `tests/test_translation_review.py` |
 
 ## 退化边界
 
@@ -23,5 +24,9 @@
 | TRAP-23 | 临时限制结束时刻 | 相邻窗口被重复禁用 | 使用半开窗口 | `src/glazebench/firing_match/contracts.py` | `tests/test_firing_match.py::TestGate::test_half_open_control_window` |
 | TRAP-19 | 全局和单记录限制同时命中 | 规则顺序改变处理结果 | 统一按阶段过滤并对结果归因 | `src/glazebench/firing_match/service.py` | `tests/test_firing_match.py::TestGate::test_overlapping_rules_are_order_independent` |
 | TRAP-53 | 长短和空查询混合批请求 | 候选统计相互影响 | 独立计算候选和排序证据 | `src/glazebench/tile_trial/service.py` | `tests/test_tile_trial.py::TestWorkflow::test_online_and_separate_batch_agree` |
+| TRAP-61 | 改译上线后原词首推撞向另一片 | 工坊按旧约词被引到别的试片 | 候选译名在同一链路模拟，约片仍可领时首个可领建议必须仍是它，否则逐单拦截 | `src/glazebench/translation_review/guard.py` | `tests/test_translation_review.py::TranslationReviewCase::test_collision_revision_is_blocked_with_other_tile_evidence` |
+| TRAP-62 | 晚到停用记录已生效，译名只召回停用片 | 新译名把流量引向已停用试片 | 按事件时间裁剪当前视图并回溯历史版本，只命中停用目标且无可领召回时拒绝 | `src/glazebench/translation_review/guard.py` | `tests/test_translation_review.py::TranslationReviewCase::test_late_deactivation_only_recalling_dead_tile_is_blocked` |
+| TRAP-63 | 同一改译单重试 | 重复提交新增生效版本或放行结果漂移 | 单号+载荷指纹登记，事务内随版本落库；重试直接回原裁定，不写 notice | `src/glazebench/ledger.py`、`src/glazebench/translation_review/service.py` | `tests/test_translation_review.py::TranslationReviewCase::test_batch_retry_returns_original_result_without_new_version` |
+| TRAP-64 | 整批中混有坏单或撞名单 | 整批退回耽误无撞名窑区，或坏单拖垮批次 | 逐单裁定、部分放行，仅放行单合并为一个版本；坏单只出拒绝裁定 | `src/glazebench/translation_review/service.py` | `tests/test_translation_review.py::TranslationReviewCase::test_batch_adjudicates_partial_release` |
 
 运营员可使用 inspect 查看切换前后的诊断。人工处理、禁售和权限缺失由服务使用同一套查询链路产生。
